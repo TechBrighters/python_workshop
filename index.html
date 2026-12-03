@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Python CRUD Demo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; max-width: 700px; margin: 30px auto; padding: 20px; }
+        h1 { text-align: center; color: #38bdf8; margin-bottom: 5px; }
+        p.sub { text-align: center; color: #94a3b8; margin-top: 0; }
+        .banner { background: #1e293b; border-left: 5px solid #38bdf8; padding: 12px 15px; margin-bottom: 20px; border-radius: 6px; font-family: monospace; font-size: 15px; }
+        form { display: flex; gap: 10px; background: #1e293b; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
+        input { padding: 10px; border-radius: 5px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; }
+        input[name="name"] { flex: 2; }
+        input[name="score"] { flex: 1; }
+        button { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-size: 15px; }
+        button:hover { background: #0284c7; color: white; }
+        .btn-cancel { background: #64748b; color: white; text-decoration: none; padding: 10px 14px; border-radius: 5px; font-size: 14px; display: flex; align-items: center; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 14px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #334155; color: #38bdf8; text-transform: uppercase; font-size: 13px; }
+        .rank { font-size: 18px; width: 60px; }
+        .badge { background: #0ea5e9; color: #0f172a; font-weight: bold; padding: 4px 10px; border-radius: 12px; font-size: 14px; }
+        .btn-edit { color: #fbbf24; text-decoration: none; margin-right: 12px; font-weight: bold; }
+        .btn-del { color: #f87171; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🏆 Live Class Leaderboard</h1>
+    <p class="sub">Clean Separation: <code>index.html</code> (Frontend) + <code>app.py</code> (Backend)</p>
+
+    <!-- Live HTTP Activity Banner -->
+    <div class="banner">{{ACTION_BANNER}}</div>
+
+    <!-- CREATE / UPDATE Form -->
+    <form method="POST" action="{{FORM_ACTION}}">
+        {{HIDDEN_ID}}
+        <input type="text" name="name" value="{{EDIT_NAME}}" placeholder="Student / Gamertag..." required>
+        <input type="number" name="score" value="{{EDIT_SCORE}}" placeholder="Score (e.g. 100)" required>
+        <button type="submit">{{BTN_TEXT}}</button>
+        {{CANCEL_BTN}}
+    </form>
+
+    <!-- READ Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Score</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{TABLE_ROWS}}
+        </tbody>
+    </table>
+</body>
+</html>
